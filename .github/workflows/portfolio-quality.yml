@@ -1,0 +1,45 @@
+name: Portfolio quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "*.png"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "tools/**"
+      - ".github/workflows/portfolio-quality.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-quality
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout public portfolio
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Local structural checks
+        run: python3 tools/check_portfolio.py
+      - name: Public link and release check
+        if: github.event_name != 'push'
+        run: |
+          set -o pipefail
+          python3 tools/check_portfolio.py --remote | tee portfolio-report.txt
+          {
+            echo '## Portfolio checks'
+            echo '~~~text'
+            cat portfolio-report.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"

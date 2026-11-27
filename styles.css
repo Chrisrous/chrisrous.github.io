@@ -68,3 +68,8 @@ h2 { margin: 0 0 .65rem; font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 6
   .wordmark { font-size: .95rem; }
   .project { padding: 1.1rem; }
 }
+
+/* Release snapshots and download links. */
+.project .version { margin: auto 0 .65rem; color: var(--muted); font-size: .79rem; }
+.project-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .95rem; }
+.project-links .project-link { margin-top: 0; }
