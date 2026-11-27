@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1017;
+  --surface: #121b25;
+  --line: #2b3b4b;
+  --text: #e4edf3;
+  --muted: #a7b9c9;
+  --accent: #75c4d2;
+  --focus: #c4b5e8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-decoration-thickness: .075em; text-underline-offset: .2em; }
+a:hover { color: #b6e3ec; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; border-radius: 3px; }
+.wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.navigation, .intro, .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.navigation { min-height: 68px; padding-block: .65rem; }
+.wordmark { font-weight: 650; color: var(--text); letter-spacing: .045em; text-decoration: none; }
+.nav-links, .about-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.nav-links a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+.nav-links a:hover { color: var(--accent); }
+.hero { padding-top: 2rem; }
+.banner { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.intro { padding: 1.15rem 0 1.8rem; }
+.intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.button { display: inline-flex; gap: .55rem; border: 1px solid var(--line); background: var(--surface); padding: .55rem .95rem; border-radius: 7px; color: var(--text); font-size: .9rem; text-decoration: none; align-items: center; }
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.section { border-top: 1px solid var(--line); padding-block: 2.4rem; }
+h2, h3, h4 { line-height: 1.3; }
+h2 { margin: 0 0 .65rem; font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 620; }
+.section-intro { color: var(--muted); margin: 0 0 1.8rem; }
+.group-title { margin: 1.65rem 0 .8rem; font-size: .95rem; font-weight: 600; color: var(--muted); }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: .95rem; }
+.project { display: flex; flex-direction: column; min-width: 0; padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.project:hover { border-color: #476475; }
+.platform { margin: 0 0 .6rem; font-size: .75rem; color: var(--accent); font-weight: 600; letter-spacing: .025em; }
+.project h4 { margin: 0 0 .65rem; font-size: 1.12rem; font-weight: 620; }
+.project p:not(.platform) { margin: 0 0 1.15rem; color: var(--muted); font-size: .94rem; }
+.project-link { margin-top: auto; width: fit-content; font-size: .9rem; font-weight: 550; }
+.project-link span[aria-hidden] { margin-left: .3rem; }
+.about { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: 2.5rem; }
+.about p, .interests li { color: var(--muted); }
+.about p { margin: .7rem 0; }
+.about-links { margin-top: 1.1rem; font-size: .92rem; }
+.interests { border-left: 1px solid var(--line); padding-left: 1.6rem; }
+.interests h3 { margin: .2rem 0 .7rem; font-size: 1.05rem; }
+.interests ul { margin: 0; padding-left: 1.2rem; }
+.interests li { padding: .15rem 0; font-size: .94rem; }
+.site-footer { padding-block: 1.3rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link:focus { position: fixed; top: .75rem; left: .75rem; background: var(--surface); z-index: 3; padding: .75rem; }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 2rem); }
+  .navigation { min-height: 60px; }
+  .nav-links { gap: .9rem; }
+  .hero { padding-top: 1.2rem; }
+  .intro { align-items: flex-start; }
+  .section { padding-block: 1.8rem; }
+  .about { grid-template-columns: 1fr; gap: 1.5rem; }
+  .interests { border-left: 0; border-top: 1px solid var(--line); padding: 1.2rem 0 0; }
+}
+@media (max-width: 390px) {
+  .nav-links { gap: .65rem; }
+  .nav-links a { font-size: .85rem; }
+  .wordmark { font-size: .95rem; }
+  .project { padding: 1.1rem; }
+}
