@@ -96,7 +96,7 @@ try:
             const covers=[...document.querySelectorAll('.project-cover')];
             const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
             return {
-              viewport:innerWidth, scrollWidth:document.documentElement.scrollWidth,
+              viewport:innerWidth, clientWidth:document.documentElement.clientWidth, scrollWidth:document.documentElement.scrollWidth,
               cards:document.querySelectorAll('.project').length,
               images:[...document.images].map(i=>({src:i.getAttribute('src'),
                 loaded:i.complete && i.naturalWidth>0,
@@ -108,7 +108,7 @@ try:
             };
         """)
         print(json.dumps({"width":width, **info}), flush=True)
-        assert info["viewport"] == width and info["scrollWidth"] == width, "Horizontal overflow"
+        assert info["viewport"] == width and info["scrollWidth"] <= info["clientWidth"] + 1, "Horizontal overflow"
         assert info["cards"] == 8 and len(info["images"]) == 4, "Missing cards or images"
         assert all(i["loaded"] for i in info["images"]), "Image did not load"
         assert info["missingAnchors"] == 0, "Missing navigation target"
